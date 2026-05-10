@@ -2,17 +2,30 @@ import Observation
 
 @Observable
 final class OceanViewModel {
-    var currentMock: MockBottle? = nil
+    var currentBottle: (id: String, text: String, passedCount: Int)? = nil
+    var isLoading = false
 
-    private var pickIndex = 0
-    private let pool = MockBottle.pool
+    func pickBottle() async {
+        guard !isLoading else { return }
+        isLoading = true
+        defer { isLoading = false }
 
-    func pickBottle() {
-        currentMock = pool[pickIndex % pool.count]
-        pickIndex += 1
+        if let resp = try? await NetworkClient.shared.randomBottle() {
+            currentBottle = (id: resp.id, text: resp.text, passedCount: resp.passedCount)
+            return
+        }
+        // fallback to mock when backend is unreachable
+        let mock = MockBottle.pool.randomElement()!
+        currentBottle = (id: UUID().uuidString, text: mock.text, passedCount: mock.passedCount)
+    }
+
+    func relay() async {
+        guard let bottle = currentBottle else { return }
+        _ = try? await NetworkClient.shared.relay(id: bottle.id)
+        currentBottle = nil
     }
 
     func clearBottle() {
-        currentMock = nil
+        currentBottle = nil
     }
 }

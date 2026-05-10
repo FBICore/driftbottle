@@ -40,17 +40,17 @@ struct OceanView: View {
             }
         }
         .sheet(isPresented: $showingBottle) {
-            if let mock = viewModel.currentMock {
+            if let bottle = viewModel.currentBottle {
                 BottleDetailView(
-                    text: mock.text,
-                    passedCount: mock.passedCount,
+                    text: bottle.text,
+                    passedCount: bottle.passedCount,
                     onKeep: {
-                        let bottle = Bottle(text: mock.text, passedCount: mock.passedCount, isKept: true)
-                        modelContext.insert(bottle)
+                        let saved = Bottle(id: bottle.id, text: bottle.text, passedCount: bottle.passedCount, isKept: true)
+                        modelContext.insert(saved)
                         viewModel.clearBottle()
                     },
                     onRelay: {
-                        viewModel.clearBottle()
+                        Task { await viewModel.relay() }
                         withAnimation(.easeInOut(duration: 0.3)) { showRelayedToast = true }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
                             withAnimation(.easeInOut(duration: 0.3)) { showRelayedToast = false }
@@ -112,13 +112,22 @@ struct OceanView: View {
 
     private var pickButton: some View {
         Button {
-            viewModel.pickBottle()
-            showingBottle = true
+            Task {
+                await viewModel.pickBottle()
+                showingBottle = true
+            }
         } label: {
-            HStack(spacing: 10) {
-                Image(systemName: "hand.raised.fill")
-                Text("捡一个瓶子")
-                    .fontWeight(.semibold)
+            Group {
+                if viewModel.isLoading {
+                    ProgressView()
+                        .tint(.white)
+                } else {
+                    HStack(spacing: 10) {
+                        Image(systemName: "hand.raised.fill")
+                        Text("捡一个瓶子")
+                            .fontWeight(.semibold)
+                    }
+                }
             }
             .font(.title3)
             .foregroundStyle(.white)
@@ -130,6 +139,7 @@ struct OceanView: View {
                     .strokeBorder(.white.opacity(0.35), lineWidth: 1)
             )
         }
+        .disabled(viewModel.isLoading)
     }
 }
 
