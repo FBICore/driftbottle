@@ -8,21 +8,29 @@
 
 /* Begin PBXBuildFile section */
 		DB00000000000000000001 /* DriftBottleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000011 /* DriftBottleApp.swift */; };
-		DB00000000000000000002 /* OceanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000012 /* OceanView.swift */; };
-		DB00000000000000000003 /* BottleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000013 /* BottleDetailView.swift */; };
-		DB00000000000000000004 /* OceanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000014 /* OceanViewModel.swift */; };
-		DB00000000000000000005 /* Bottle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000015 /* Bottle.swift */; };
-		DB00000000000000000006 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000016 /* FavoritesView.swift */; };
+		DB00000000000000000002 /* Bottle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000012 /* Bottle.swift */; };
+		DB00000000000000000003 /* BottleEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000013 /* BottleEntry.swift */; };
+		DB00000000000000000004 /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000014 /* NetworkClient.swift */; };
+		DB00000000000000000005 /* MockBottleProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000015 /* MockBottleProvider.swift */; };
+		DB00000000000000000006 /* OceanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000016 /* OceanViewModel.swift */; };
+		DB00000000000000000007 /* OceanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000017 /* OceanView.swift */; };
+		DB00000000000000000008 /* BottleSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000018 /* BottleSheetView.swift */; };
+		DB00000000000000000009 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB00000000000000000019 /* CollectionView.swift */; };
+		DB0000000000000000000A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0000000000000000001A /* Theme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		DB00000000000000000010 /* DriftBottle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DriftBottle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB00000000000000000011 /* DriftBottleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftBottleApp.swift; sourceTree = "<group>"; };
-		DB00000000000000000012 /* OceanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OceanView.swift; sourceTree = "<group>"; };
-		DB00000000000000000013 /* BottleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottleDetailView.swift; sourceTree = "<group>"; };
-		DB00000000000000000014 /* OceanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OceanViewModel.swift; sourceTree = "<group>"; };
-		DB00000000000000000015 /* Bottle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bottle.swift; sourceTree = "<group>"; };
-		DB00000000000000000016 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		DB00000000000000000012 /* Bottle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/Bottle.swift; sourceTree = "<group>"; };
+		DB00000000000000000013 /* BottleEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models/BottleEntry.swift; sourceTree = "<group>"; };
+		DB00000000000000000014 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/NetworkClient.swift; sourceTree = "<group>"; };
+		DB00000000000000000015 /* MockBottleProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/MockBottleProvider.swift; sourceTree = "<group>"; };
+		DB00000000000000000016 /* OceanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels/OceanViewModel.swift; sourceTree = "<group>"; };
+		DB00000000000000000017 /* OceanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Ocean/OceanView.swift; sourceTree = "<group>"; };
+		DB00000000000000000018 /* BottleSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Bottle/BottleSheetView.swift; sourceTree = "<group>"; };
+		DB00000000000000000019 /* CollectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Collection/CollectionView.swift; sourceTree = "<group>"; };
+		DB0000000000000000001A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/Shared/Theme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -40,11 +48,15 @@
 			isa = PBXGroup;
 			children = (
 				DB00000000000000000011 /* DriftBottleApp.swift */,
-				DB00000000000000000012 /* OceanView.swift */,
-				DB00000000000000000013 /* BottleDetailView.swift */,
-				DB00000000000000000014 /* OceanViewModel.swift */,
-				DB00000000000000000015 /* Bottle.swift */,
-				DB00000000000000000016 /* FavoritesView.swift */,
+				DB00000000000000000012 /* Bottle.swift */,
+				DB00000000000000000013 /* BottleEntry.swift */,
+				DB00000000000000000014 /* NetworkClient.swift */,
+				DB00000000000000000015 /* MockBottleProvider.swift */,
+				DB00000000000000000016 /* OceanViewModel.swift */,
+				DB00000000000000000017 /* OceanView.swift */,
+				DB00000000000000000018 /* BottleSheetView.swift */,
+				DB00000000000000000019 /* CollectionView.swift */,
+				DB0000000000000000001A /* Theme.swift */,
 			);
 			path = DriftBottle;
 			sourceTree = "<group>";
@@ -134,11 +146,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				DB00000000000000000001 /* DriftBottleApp.swift in Sources */,
-				DB00000000000000000002 /* OceanView.swift in Sources */,
-				DB00000000000000000003 /* BottleDetailView.swift in Sources */,
-				DB00000000000000000004 /* OceanViewModel.swift in Sources */,
-				DB00000000000000000005 /* Bottle.swift in Sources */,
-				DB00000000000000000006 /* FavoritesView.swift in Sources */,
+				DB00000000000000000002 /* Bottle.swift in Sources */,
+				DB00000000000000000003 /* BottleEntry.swift in Sources */,
+				DB00000000000000000004 /* NetworkClient.swift in Sources */,
+				DB00000000000000000005 /* MockBottleProvider.swift in Sources */,
+				DB00000000000000000006 /* OceanViewModel.swift in Sources */,
+				DB00000000000000000007 /* OceanView.swift in Sources */,
+				DB00000000000000000008 /* BottleSheetView.swift in Sources */,
+				DB00000000000000000009 /* CollectionView.swift in Sources */,
+				DB0000000000000000000A /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -270,7 +286,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.bmo.driftbottle";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.driftbottle.app";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -296,7 +312,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.bmo.driftbottle";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.driftbottle.app";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;

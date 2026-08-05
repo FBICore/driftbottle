@@ -5,8 +5,10 @@ import SwiftData
 struct DriftBottleApp: App {
     var body: some Scene {
         WindowGroup {
-            OceanView()
+            NavigationStack {
+                OceanView()
+            }
         }
-        .modelContainer(for: Bottle.self)
+        .modelContainer(for: [Bottle.self, BottleEntry.self])
     }
 }
